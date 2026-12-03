@@ -294,6 +294,10 @@ textarea {
   overflow: auto;
 }
 
+.site-header:not(.is-wide) .site-menu:not(:is(:popover-open, .\:popover-open)) {
+  display: none;
+}
+
 .site-menu:is(:popover-open, .\:popover-open) {
   display: flex;
   flex-direction: column;
@@ -1852,10 +1856,22 @@ textarea {
   color: var(--text-primary);
 }
 
+.quote-form,
+.form-group,
+.select-wrapper,
+.contact-info > div,
+.contact-details,
+.contact-details li {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .form-group input,
 .form-group select,
 .form-group textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 0.625rem 0.875rem;
   font-size: max(1rem, 0.9375rem);
@@ -2078,21 +2094,20 @@ textarea {
 }
 
 /* Prevent CSS Grid children from overflowing narrow viewports */
-:where(
-  .hero-grid,
-  .hero-highlights,
-  .about-grid,
-  .about-pillars,
-  .products-grid,
-  .detail-grid,
-  .advantages-grid,
-  .science-grid,
-  .steps-grid,
-  .support-grid,
-  .contact-card,
-  .form-grid,
-  .footer-grid
-) > * {
+.hero-grid > *,
+.hero-highlights > *,
+.about-grid > *,
+.about-pillars > *,
+.products-grid > *,
+.detail-grid > *,
+.advantages-grid > *,
+.science-grid > *,
+.steps-grid > *,
+.support-grid > *,
+.contact-card > *,
+.form-grid > *,
+.footer-grid > * {
+  min-width: 0;
   min-inline-size: 0;
 }
 
@@ -2108,8 +2123,8 @@ textarea {
   }
 
   .contact-card {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    display: block;
+    width: 100%;
   }
 
   .contact-info {
@@ -2156,9 +2171,14 @@ textarea {
   .advantages-grid,
   .steps-grid,
   .support-grid,
-  .form-grid,
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
   }
 
   .hero-product-card,
