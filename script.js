@@ -1,4 +1,4 @@
-// Load Popover API polyfill only if native support is missing
+
 if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js");
 }
@@ -8,7 +8,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   const headerInner = document.getElementById("header-inner");
   const menu = document.getElementById("site-menu");
 
-  // Responsive navigation layout measurement (inline vs popover)
+  //  tata letak navigasi responsif (mode sebaris vs menu popover)
   if (header && headerInner && menu) {
     let lastHeaderWidth = 0;
 
@@ -16,7 +16,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
       const currentWidth = header.clientWidth;
       const isCurrentlyWide = header.classList.contains("is-wide");
 
-      // While collapsed, only re-measure when the header grows
+      //  mode mobile
       if (!isCurrentlyWide && currentWidth <= lastHeaderWidth && lastHeaderWidth !== 0) {
         return;
       }
@@ -36,7 +36,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
           try {
             menu.showPopover();
           } catch {
-            // Ignore if popover cannot be reopened during resize
+
           }
         }
       }
@@ -50,7 +50,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
     observer.observe(header);
     observer.observe(menu);
 
-    // Close mobile popover menu when clicking any anchor link inside it
+
     menu.addEventListener("click", (event) => {
       const link = event.target.closest("a[href^='#']");
       if (!link) return;
@@ -58,12 +58,12 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
         try {
           menu.hidePopover();
         } catch {
-          // Ignore if already closed
+
         }
       }
     });
 
-    // Update active nav link on scroll
+    //  menu navigasi aktif  halaman discroll
     const navLinks = Array.from(menu.querySelectorAll("a[href^='#']:not(.btn)"));
     const sections = navLinks
       .map((link) => document.querySelector(link.getAttribute("href")))
@@ -94,8 +94,87 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
     }
   }
 
-  // Pre-select product model when clicking a product card CTA
+  //   2 produk unggulan di bagian Hero
+  const heroImg = document.getElementById("hero-product-img");
+  const heroCaptionLabel = document.getElementById("hero-caption-label");
+  const heroCaptionMetric = document.getElementById("hero-caption-metric");
+  const heroSwitchButtons = document.querySelectorAll("[data-hero-product]");
+
+  const heroProducts = {
+    xmay20: {
+      src: "assets/product.PNG",
+      alt: "MAYZUM X-MAY20 Spectral Metal Analyzer (XRF)",
+      label: "MAYZUM X-MAY20 \u2022 XRF 72 UNSUR (Ca\u2013U)",
+      metric: "30 Detik \u2022 1K\u201324K",
+    },
+    mayb1202k: {
+      src: "assets/mayb1202k-kanan.jpeg",
+      alt: "MAYZUM MAYB1202K Gold Densimeter",
+      label: "MAYZUM MAYB1202K \u2022 GOLD DENSIMETER",
+      metric: "\u00b15 Detik \u2022 0,001 g/cm\u00b3",
+    },
+  };
+
+  if (heroImg && heroCaptionLabel && heroCaptionMetric && heroSwitchButtons.length > 0) {
+    heroSwitchButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-hero-product");
+        const item = heroProducts[key];
+        if (!item) return;
+
+        heroImg.src = item.src;
+        heroImg.alt = item.alt;
+        heroCaptionLabel.textContent = item.label;
+        heroCaptionMetric.textContent = item.metric;
+
+        heroSwitchButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+      });
+    });
+  }
+
+
+  const galleryCaption = document.getElementById("mayb-detail-caption");
+  document.querySelectorAll("[data-gallery-target]").forEach((thumbBtn) => {
+    thumbBtn.addEventListener("click", () => {
+      const targetId = thumbBtn.getAttribute("data-gallery-target");
+      const targetImg = document.getElementById(targetId);
+      const nextSrc = thumbBtn.getAttribute("data-gallery-src");
+      const nextAlt = thumbBtn.getAttribute("data-gallery-alt");
+      const nextCaption = thumbBtn.getAttribute("data-gallery-caption");
+      if (!targetImg || !nextSrc) return;
+
+      targetImg.src = nextSrc;
+      if (nextAlt) targetImg.alt = nextAlt;
+      if (galleryCaption && nextCaption) galleryCaption.textContent = nextCaption;
+
+      const group = thumbBtn.closest(".product-gallery-thumbs");
+      if (group) {
+        group.querySelectorAll(".thumb-btn").forEach((b) => {
+          const active = b === thumbBtn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+      }
+    });
+  });
+
+  // Pilih otomatis produk di formulir dari parameter URL (?model=xmay20 / ?model=mayb1202k) atau tombol produk
   const modelSelect = document.getElementById("interested-model");
+  if (modelSelect) {
+    const urlModelMap = {
+      xmay20: "MAYZUM X-MAY20 (Spectral Metal Analyzer - XRF)",
+      mayb1202k: "MAYZUM MAYB1202K (Gold Densimeter)",
+    };
+    const modelParam = new URLSearchParams(window.location.search).get("model");
+    if (modelParam && urlModelMap[modelParam]) {
+      modelSelect.value = urlModelMap[modelParam];
+    }
+  }
+
   document.querySelectorAll("[data-select-model]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       if (!modelSelect) return;
@@ -107,7 +186,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
     });
   });
 
-  // Accessible Quote Form Validation & Submission
+  // Validasi dan pengiriman formulir permintaan penawaran
   const form = document.getElementById("quote-form");
   const statusBox = document.getElementById("form-status");
 
@@ -189,30 +268,46 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
       const model = (data.get("model") || "").toString().trim();
       const notes = (data.get("notes") || "").toString().trim();
 
-      // Format WhatsApp Message Template
+      //  template chat WhatsApp
       const waNumber = "6281363486683";
       const messageLines = [
-        "*PERMINTAAN PENAWARAN XRF — PT. TRIA GLOBAL INDONESIA*",
+        "*PERMINTAAN PENAWARAN PRODUK — PT. TRIA GLOBAL INDONESIA*",
         "--------------------------------------------------",
         `*Nama Lengkap:* ${name}`,
         `*Email Bisnis:* ${email}`,
         `*Perusahaan/Toko:* ${company || "-"}`,
         `*No. WhatsApp/Telp:* ${phone}`,
         `*Jenis Aplikasi:* ${appType}`,
-        `*Model yang Diminati:* ${model}`,
+        `*Produk yang Diminati:* ${model}`,
         `*Catatan Kebutuhan:* ${notes || "-"}`,
         "--------------------------------------------------",
-        "Halo Mas Fajar Ramadhan (PT. Tria Global Indonesia), saya ingin meminta informasi penawaran dan spesifikasi untuk instrumen di atas. Terima kasih."
+        "Halo Mas Fajar Ramadhan (PT. Tria Global Indonesia), saya ingin meminta informasi penawaran, spesifikasi, atau jadwal demo untuk produk di atas. Terima kasih."
       ];
 
       const waText = encodeURIComponent(messageLines.join("\n"));
       const waUrl = `https://wa.me/${waNumber}?text=${waText}`;
 
       statusBox.classList.add("is-success");
-      statusBox.innerHTML = `Terima kasih, <strong>${name}</strong>. Anda sedang dialihkan ke WhatsApp Mas Fajar Ramadhan (+62 813-6348-6683)...<br><small>Jika WhatsApp tidak terbuka otomatis, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">klik di sini untuk membuka WhatsApp</a>.</small>`;
+      statusBox.textContent = "";
+      statusBox.append("Terima kasih, ");
+      const strongName = document.createElement("strong");
+      strongName.textContent = name;
+      statusBox.append(strongName, ". Anda sedang dialihkan ke WhatsApp Mas Fajar Ramadhan (+62 813-6348-6683)...");
+      statusBox.append(document.createElement("br"));
+      const fallbackNote = document.createElement("small");
+      fallbackNote.append("Jika WhatsApp tidak terbuka otomatis, ");
+      const fallbackLink = document.createElement("a");
+      fallbackLink.href = waUrl;
+      fallbackLink.target = "_blank";
+      fallbackLink.rel = "noopener noreferrer";
+      fallbackLink.style.textDecoration = "underline";
+      fallbackLink.style.fontWeight = "700";
+      fallbackLink.textContent = "klik di sini untuk membuka WhatsApp";
+      fallbackNote.append(fallbackLink, ".");
+      statusBox.append(fallbackNote);
       statusBox.hidden = false;
 
-      // Open WhatsApp in a new tab/window
+      // Buka WhatsApp di tab baru
       window.open(waUrl, "_blank", "noopener,noreferrer");
 
       form.reset();
