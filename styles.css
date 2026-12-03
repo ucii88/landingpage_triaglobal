@@ -55,7 +55,23 @@ body {
   line-height: 1.6;
   color: var(--text-primary);
   background-color: var(--bg-page);
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
 }
 
 img {
@@ -121,16 +137,17 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
+  min-block-size: 44px;
+  max-inline-size: 100%;
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-sm);
   font-size: 0.9375rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.3;
+  text-align: center;
   cursor: pointer;
   border: 1px solid transparent;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-  white-space: nowrap;
 }
 
 .btn-primary {
@@ -180,6 +197,12 @@ textarea {
 
 .header-inner > * {
   flex-shrink: 0;
+}
+
+.site-brand,
+.menu-button,
+.site-header.is-wide .site-menu,
+.site-header.is-wide .site-menu a {
   white-space: nowrap;
 }
 
@@ -359,8 +382,9 @@ textarea {
 
 .eyebrow {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.5rem 0.625rem;
   margin: 0 0 1rem;
   font-size: 0.75rem;
   font-weight: 700;
@@ -471,13 +495,17 @@ textarea {
 
 .hero-footnote {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.625rem;
   margin: 0;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--text-muted);
+}
+
+.hero-footnote .dot-indicator {
+  margin-block-start: 0.35em;
 }
 
 .hero-product-card {
@@ -489,7 +517,8 @@ textarea {
 }
 
 .hero-switcher {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   width: 100%;
   padding: 0.25rem;
   margin-block-end: 0.75rem;
@@ -500,9 +529,9 @@ textarea {
 }
 
 .hero-switch-btn {
-  flex: 1;
-  min-height: 36px;
-  padding: 0.4rem 0.75rem;
+  flex: 1 1 9rem;
+  min-block-size: 38px;
+  padding: 0.4rem 0.625rem;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -511,6 +540,12 @@ textarea {
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (pointer: coarse) {
+  .hero-switch-btn {
+    min-block-size: 44px;
+  }
 }
 
 .hero-switch-btn:hover {
@@ -541,9 +576,10 @@ textarea {
 
 .hero-product-caption {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.375rem 1rem;
   padding-block-start: 1rem;
   margin-block-start: 0.75rem;
   border-block-start: 1px solid var(--border-light);
@@ -755,7 +791,7 @@ textarea {
 
 .product-gallery-thumbs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.5rem;
   margin-block: -0.5rem 1.25rem;
 }
@@ -1448,9 +1484,10 @@ textarea {
 
 .spectrum-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
   margin-block-end: 0.75rem;
 }
 
@@ -1462,6 +1499,7 @@ textarea {
 }
 
 .spectrum-badge {
+  white-space: nowrap;
   padding: 0.25rem 0.625rem;
   border-radius: 4px;
   background-color: rgba(52, 211, 153, 0.12);
@@ -1592,7 +1630,6 @@ textarea {
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
-  overflow: hidden;
 }
 
 .faq-item summary {
@@ -1666,9 +1703,8 @@ textarea {
 
 .contact-card {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   border-radius: var(--radius-lg);
-  overflow: hidden;
   border: 1px solid var(--border-light);
   box-shadow: var(--shadow-elevated);
   background: #ffffff;
@@ -1681,6 +1717,8 @@ textarea {
   padding: 3rem 2.5rem;
   background-color: var(--bg-dark);
   color: var(--text-on-dark);
+  border-start-start-radius: var(--radius-lg);
+  border-end-start-radius: var(--radius-lg);
 }
 
 .contact-title {
@@ -1723,8 +1761,12 @@ textarea {
 
 .contact-details li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.875rem;
+}
+
+.contact-details li > div {
+  min-inline-size: 0;
 }
 
 .contact-icon {
@@ -1769,6 +1811,8 @@ textarea {
 .contact-form-panel {
   padding: 3rem 2.75rem;
   background-color: #ffffff;
+  border-start-end-radius: var(--radius-lg);
+  border-end-end-radius: var(--radius-lg);
 }
 
 .contact-form-panel h3 {
@@ -1853,7 +1897,9 @@ textarea {
 
 .select-wrapper select {
   appearance: none;
+  max-inline-size: 100%;
   padding-inline-end: 2.25rem;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 
@@ -2031,29 +2077,60 @@ textarea {
   margin: 0;
 }
 
+/* Prevent CSS Grid children from overflowing narrow viewports */
+:where(
+  .hero-grid,
+  .hero-highlights,
+  .about-grid,
+  .about-pillars,
+  .products-grid,
+  .detail-grid,
+  .advantages-grid,
+  .science-grid,
+  .steps-grid,
+  .support-grid,
+  .contact-card,
+  .form-grid,
+  .footer-grid
+) > * {
+  min-inline-size: 0;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 992px) {
   .hero-grid,
   .about-grid,
   .science-grid,
-  .contact-card,
   .products-grid,
   .detail-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
   }
 
+  .contact-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .contact-info {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .contact-form-panel {
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+
   .advantages-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .steps-grid,
   .support-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer-brand {
@@ -2062,8 +2139,16 @@ textarea {
 }
 
 @media (max-width: 680px) {
+  .container {
+    width: min(var(--container-max), 100% - 2rem);
+  }
+
   .section {
-    padding-block: 3.75rem;
+    padding-block: 3.5rem;
+  }
+
+  .hero-section {
+    padding-block: 2.25rem 3.25rem;
   }
 
   .hero-highlights,
@@ -2073,24 +2158,50 @@ textarea {
   .support-grid,
   .form-grid,
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
+  .hero-product-card,
+  .detail-gallery-card,
+  .product-card {
+    padding: 1.125rem;
+  }
+
+  .hero-product-media,
   .detail-main-media {
-    height: 280px;
+    height: auto;
+    min-block-size: 220px;
+  }
+
+  .about-logo-card {
+    min-height: 220px;
+    padding: 2rem;
+  }
+
+  .spectrum-panel {
+    padding: 1.125rem;
+  }
+
+  .faq-item summary {
+    padding: 1rem 1.125rem;
+    font-size: 0.9375rem;
+  }
+
+  .faq-answer {
+    padding: 0 1.125rem 1rem;
   }
 
   .spec-table-card,
   .other-product-banner {
-    padding: 1.5rem;
+    padding: 1.25rem;
   }
 
   .product-metrics {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .spec-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.15rem;
   }
 
@@ -2100,7 +2211,26 @@ textarea {
 
   .contact-info,
   .contact-form-panel {
-    padding: 2rem 1.5rem;
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions .btn,
+  .detail-actions .btn,
+  .other-product-actions .btn,
+  .btn-whatsapp {
+    width: 100%;
+  }
+
+  .product-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .product-quote-link {
+    justify-content: center;
+    padding-block: 0.25rem;
   }
 }
 
