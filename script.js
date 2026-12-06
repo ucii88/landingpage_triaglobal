@@ -109,8 +109,8 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
     },
     mayb1202k: {
       src: "assets/mayb1202k-kanan.jpeg",
-      alt: "MAYZUM MAYB1202K Gold Densimeter",
-      label: "MAYZUM MAYB1202K \u2022 GOLD DENSIMETER",
+      alt: "MAYZUM MAYB1202K Gold Densitimeter",
+      label: "MAYZUM MAYB1202K \u2022 GOLD DENSITIMETER",
       metric: "\u00b15 Detik \u2022 0,001 g/cm\u00b3",
     },
   };
@@ -167,7 +167,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   if (modelSelect) {
     const urlModelMap = {
       xmay20: "MAYZUM X-MAY20 (Spectral Metal Analyzer - XRF)",
-      mayb1202k: "MAYZUM MAYB1202K (Gold Densimeter)",
+      mayb1202k: "MAYZUM MAYB1202K (Gold Densitimeter)",
     };
     const modelParam = new URLSearchParams(window.location.search).get("model");
     if (modelParam && urlModelMap[modelParam]) {
@@ -281,7 +281,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
         `*Produk yang Diminati:* ${model}`,
         `*Catatan Kebutuhan:* ${notes || "-"}`,
         "--------------------------------------------------",
-        "Halo Mas Fajar Ramadhan (PT. Tria Global Indonesia), saya ingin meminta informasi penawaran, spesifikasi, atau jadwal demo untuk produk di atas. Terima kasih."
+        "Halo Kak, saya ingin meminta informasi penawaran, spesifikasi, atau jadwal demo untuk produk di atas. Terima kasih."
       ];
 
       const waText = encodeURIComponent(messageLines.join("\n"));
@@ -292,7 +292,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
       statusBox.append("Terima kasih, ");
       const strongName = document.createElement("strong");
       strongName.textContent = name;
-      statusBox.append(strongName, ". Anda sedang dialihkan ke WhatsApp Mas Fajar Ramadhan (+62 813-6348-6683)...");
+      statusBox.append(strongName, ". Anda sedang dialihkan ke WhatsApp Sales Person (+62 813-6348-6683)...");
       statusBox.append(document.createElement("br"));
       const fallbackNote = document.createElement("small");
       fallbackNote.append("Jika WhatsApp tidak terbuka otomatis, ");
