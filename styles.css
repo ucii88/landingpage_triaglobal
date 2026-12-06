@@ -195,7 +195,7 @@ textarea {
   min-height: var(--header-height);
 }
 
-.header-inner > * {
+.header-inner>* {
   flex-shrink: 0;
 }
 
@@ -247,6 +247,7 @@ textarea {
 }
 
 @media (max-width: 480px) {
+
   .brand-divider,
   .brand-text {
     display: none;
@@ -447,7 +448,7 @@ textarea {
   margin-block-end: 3rem;
 }
 
-.section-header-split > div {
+.section-header-split>div {
   max-width: 620px;
 }
 
@@ -991,6 +992,7 @@ textarea {
 }
 
 @container (width < 680px) {
+
   .comparison-table,
   .comparison-table thead,
   .comparison-table tbody,
@@ -1160,7 +1162,7 @@ textarea {
   margin-block-end: 2rem;
 }
 
-.breadcrumb > ol {
+.breadcrumb>ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1172,40 +1174,40 @@ textarea {
   color: var(--text-secondary);
 }
 
-.breadcrumb > ol > li {
+.breadcrumb>ol>li {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.breadcrumb > ol > li + li::before {
+.breadcrumb>ol>li+li::before {
   content: "/" / "";
   color: var(--text-muted);
 }
 
-.breadcrumb > ol > li > a {
+.breadcrumb>ol>li>a {
   color: var(--text-secondary);
   text-underline-offset: 3px;
 }
 
-.breadcrumb > ol > li > a:hover,
-.breadcrumb > ol > li > a:focus-visible {
+.breadcrumb>ol>li>a:hover,
+.breadcrumb>ol>li>a:focus-visible {
   color: var(--text-primary);
   text-decoration: underline;
 }
 
-.breadcrumb > ol > li > a:focus-visible {
+.breadcrumb>ol>li>a:focus-visible {
   position: relative;
   z-index: 1;
 }
 
-.breadcrumb > ol > li > a[aria-current="page"] {
+.breadcrumb>ol>li>a[aria-current="page"] {
   color: var(--text-primary);
   font-weight: 700;
 }
 
 @media (forced-colors: active) {
-  .breadcrumb > ol > li > a[aria-current="page"] {
+  .breadcrumb>ol>li>a[aria-current="page"] {
     text-decoration: underline;
   }
 }
@@ -1405,6 +1407,7 @@ textarea {
 }
 
 @container (width < 560px) {
+
   .spec-table,
   .spec-table thead,
   .spec-table tbody,
@@ -1774,7 +1777,7 @@ textarea {
   gap: 0.875rem;
 }
 
-.contact-details li > div {
+.contact-details li>div {
   min-inline-size: 0;
 }
 
@@ -1864,7 +1867,7 @@ textarea {
 .quote-form,
 .form-group,
 .select-wrapper,
-.contact-info > div,
+.contact-info>div,
 .contact-details,
 .contact-details li {
   min-width: 0;
@@ -2099,25 +2102,26 @@ textarea {
 }
 
 /* Prevent CSS Grid children from overflowing narrow viewports */
-.hero-grid > *,
-.hero-highlights > *,
-.about-grid > *,
-.about-pillars > *,
-.products-grid > *,
-.detail-grid > *,
-.advantages-grid > *,
-.science-grid > *,
-.steps-grid > *,
-.support-grid > *,
-.contact-card > *,
-.form-grid > *,
-.footer-grid > * {
+.hero-grid>*,
+.hero-highlights>*,
+.about-grid>*,
+.about-pillars>*,
+.products-grid>*,
+.detail-grid>*,
+.advantages-grid>*,
+.science-grid>*,
+.steps-grid>*,
+.support-grid>*,
+.contact-card>*,
+.form-grid>*,
+.footer-grid>* {
   min-width: 0;
   min-inline-size: 0;
 }
 
 /* Responsive Breakpoints */
 @media (max-width: 992px) {
+
   .hero-grid,
   .about-grid,
   .science-grid,
@@ -2264,4 +2268,3 @@ textarea {
     padding-block: 0.25rem;
   }
 }
-

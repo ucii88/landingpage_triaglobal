@@ -8,7 +8,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   const headerInner = document.getElementById("header-inner");
   const menu = document.getElementById("site-menu");
 
-  //  tata letak navigasi responsif (mode sebaris vs menu popover)
+  //  tata letak navigasi responsif 
   if (header && headerInner && menu) {
     let lastHeaderWidth = 0;
 
@@ -63,7 +63,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
       }
     });
 
-    //  menu navigasi aktif  halaman discroll
+    //  menu navigasi
     const navLinks = Array.from(menu.querySelectorAll("a[href^='#']:not(.btn)"));
     const sections = navLinks
       .map((link) => document.querySelector(link.getAttribute("href")))
@@ -94,7 +94,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
     }
   }
 
-  //   2 produk unggulan di bagian Hero
+  //   2 produk di bagian Hero
   const heroImg = document.getElementById("hero-product-img");
   const heroCaptionLabel = document.getElementById("hero-caption-label");
   const heroCaptionMetric = document.getElementById("hero-caption-metric");
@@ -162,7 +162,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
     });
   });
 
-  // Pilih otomatis produk di formulir dari parameter URL (?model=xmay20 / ?model=mayb1202k) atau tombol produk
+
   const modelSelect = document.getElementById("interested-model");
   if (modelSelect) {
     const urlModelMap = {
