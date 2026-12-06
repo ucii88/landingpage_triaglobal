@@ -102,13 +102,13 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
 
   const heroProducts = {
     xmay20: {
-      src: "assets/product.PNG",
+      src: "assets/product.PNG?v=20261206-4",
       alt: "MAYZUM X-MAY20 Spectral Metal Analyzer (XRF)",
       label: "MAYZUM X-MAY20 \u2022 XRF 72 UNSUR (Ca\u2013U)",
       metric: "30 Detik \u2022 1K\u201324K",
     },
     mayb1202k: {
-      src: "assets/mayb1202k-kanan.jpeg",
+      src: "assets/mayb1202k-kanan.jpeg?v=20261206-4",
       alt: "MAYZUM MAYB1202K Gold Densitimeter",
       label: "MAYZUM MAYB1202K \u2022 GOLD DENSITIMETER",
       metric: "\u00b15 Detik \u2022 0,001 g/cm\u00b3",
